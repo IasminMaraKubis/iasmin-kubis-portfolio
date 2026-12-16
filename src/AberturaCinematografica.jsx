@@ -1,25 +1,26 @@
 import { useEffect, useState } from 'react'
-import { useIdioma } from './Idioma'
+import { useIdioma } from './useIdioma'
 import './AberturaCinematografica.css'
 
 const CHAVE = 'iasmin-intro-v1'
 
 export default function AberturaCinematografica() {
   const { idioma } = useIdioma()
-  const [ativa, setAtiva] = useState(false)
-
-  useEffect(() => {
+  const [ativa, setAtiva] = useState(() => {
     let jaVista = false
     try { jaVista = sessionStorage.getItem(CHAVE) === 'sim' } catch { /* modo privado */ }
     const reduzir = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    if (jaVista || reduzir) return
-    setAtiva(true)
+    return !jaVista && !reduzir
+  })
+
+  useEffect(() => {
+    if (!ativa) return
     const id = window.setTimeout(() => {
       try { sessionStorage.setItem(CHAVE, 'sim') } catch { /* modo privado */ }
       setAtiva(false)
     }, 2300)
     return () => window.clearTimeout(id)
-  }, [])
+  }, [ativa])
 
   useEffect(() => {
     if (!ativa) return

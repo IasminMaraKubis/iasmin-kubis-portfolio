@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import './Abertura360.css'
-import { useIdioma } from './Idioma'
+import { useIdioma } from './useIdioma'
 
 const textos = {
   pt: {
@@ -35,6 +35,7 @@ function Abertura360({ onFinish }) {
   const t = useMemo(() => textos[idioma] || textos.pt, [idioma])
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const alternar = setInterval(() => {
       setFrameAtual((atual) => (atual + 1) % frames.length)
     }, 1100)

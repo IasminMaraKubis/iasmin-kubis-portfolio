@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useIdioma } from './Idioma'
+import { useIdioma } from './useIdioma'
 import './SobreMim.css'
 
 const tecnologias = [

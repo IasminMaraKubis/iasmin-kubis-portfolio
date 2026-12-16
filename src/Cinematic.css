@@ -1,0 +1,750 @@
+/* Iasmin Kubis — independent cinematic blue design layer.
+   All text, buttons, and navigation remain real DOM elements. */
+:root{--ink:#111820;--panel:#202d3b;--steel:#648dae;--mist:#a6b7c9;--line:rgba(166,183,201,.24)}
+html{background:var(--ink)}
+.etiqueta-pagina { color: #9ac5e8 !important; }
+body{background:var(--ink);color:#edf3f9;font-family:Inter,'Segoe UI',Arial,sans-serif}
+.portfolio,.pagina-inicio,.pagina-abertura,.pagina-conteudo,.sobre,.projetos,.contato{background-color:var(--ink)}
+.navegacao-topo{background:rgba(17,24,32,.94)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px)}
+.navegacao-logo,.navegacao-logo span{color:#dceaf5!important}
+.navegacao-links a,.navegacao-direita{color:#b9c8d7}
+.navegacao-links a.ativo,.navegacao-links a:hover{color:#94cbfa!important}
+.seletor-idioma{background:#202d3b!important;border:1px solid var(--line)!important}
+.seletor-idioma button{color:#cbd9e7!important}
+.seletor-idioma button[aria-pressed=true]{background:#648dae!important;color:#111820!important}
+.voz-toggle{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:#202d3b;color:#dae8f4;font:600 11px/1.1 inherit;cursor:pointer;white-space:nowrap}
+.voz-toggle[aria-pressed=true]{border-color:#8bc1e7;color:#9dd5ff;box-shadow:0 0 16px #518bbc55}
+.studio-page{min-height:100vh;overflow:hidden}
+.studio-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:min(810px,calc(100svh - 68px));background:radial-gradient(circle at 25% 26%,#284562 0%,transparent 35%),linear-gradient(115deg,#182532 5%,#111820 78%);border-bottom:1px solid var(--line)}
+.studio-grid{position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(129,176,212,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(129,176,212,.045) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(transparent 5%,black 40%,transparent 100%)}
+.studio-window{position:absolute;inset:8% 0 8% 1%;width:46%;border:1px solid rgba(126,169,206,.12);transform:perspective(900px) rotateY(5deg);pointer-events:none;background:linear-gradient(145deg,rgba(114,159,198,.11),transparent 60%);box-shadow:inset 0 0 100px #0c1625}
+.studio-window span{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(transparent,#78b4e477,transparent)}
+.studio-window span:nth-child(1){left:23%}.studio-window span:nth-child(2){left:61%}.studio-window span:nth-child(3){left:94%}
+.studio-visual{position:relative;min-height:650px;overflow:hidden}
+.studio-visual::after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,#111820 93%);pointer-events:none;z-index:4}
+.studio-character{position:absolute;z-index:3;left:14%;bottom:-12%;height:115%;width:80%;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 17px 36px #04091298);animation:studio-breathe 5s ease-in-out infinite;transform-origin:bottom center}
+.studio-character img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:hue-rotate(89deg) saturate(.54) contrast(1.08)}
+.studio-character:focus-visible{outline:2px solid #a6ccec;outline-offset:-8px}
+.studio-character--active{animation:studio-respond .65s ease-out}
+.studio-hologram{position:absolute;z-index:5;left:3%;top:22%;display:grid;gap:10px;width:min(32%,200px);padding:20px 17px;border:1px solid #8cbce77a;border-radius:17px;background:linear-gradient(145deg,#24496977,#0d1d2d88);box-shadow:0 12px 40px #06111dbb,0 0 26px #568eb92a;backdrop-filter:blur(8px);transform:perspective(700px) rotateY(13deg);pointer-events:none}
+.studio-hologram span{font-size:clamp(9px,.92vw,13px);letter-spacing:.12em;color:#d6e8f7}
+.studio-hologram__eyebrow{font-size:8px!important;letter-spacing:.19em!important;color:#7db5df!important;padding-bottom:12px;border-bottom:1px solid #8cbce757}
+.studio-desk{position:absolute;bottom:6%;left:-3%;width:96%;height:5%;background:linear-gradient(180deg,#40586c,#152431 50%,#0a131e);transform:skewY(-3deg);border-top:2px solid #78b2da;box-shadow:0 0 25px #6ca5d94a;z-index:2}
+.studio-robot{position:absolute;z-index:5;left:5%;bottom:9%;width:64px;height:58px;border:2px solid #a6b7c9;border-radius:21px 21px 18px 18px;background:linear-gradient(145deg,#4d708f,#1b2d3f);box-shadow:0 9px 22px #06101fbb}
+.studio-robot i{position:absolute;left:50%;top:-14px;width:2px;height:12px;background:#a6b7c9}.studio-robot i::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;background:#91c8ec;border-radius:50%}
+.studio-robot b{display:block;position:absolute;inset:17px 7px 9px;border-radius:12px;background:#081722;text-align:center;letter-spacing:7px;padding-left:7px;font:700 28px/28px Arial;color:#8bd1ff}
+.studio-speech{position:absolute;z-index:8;bottom:21%;left:34%;max-width:290px;padding:18px 35px 18px 17px;border:1px solid #82afce66;border-radius:15px;background:#152636ef;color:#dcebf6;font-size:13px;box-shadow:0 15px 35px #030a149e}
+.studio-speech button{position:absolute;right:10px;top:6px;color:#a6b7c9;background:none;border:0;cursor:pointer}
+.studio-copy{position:relative;z-index:6;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(35px,5vw,100px) clamp(28px,5vw,95px) clamp(50px,6vw,110px) clamp(15px,3vw,50px);background:linear-gradient(90deg,transparent,#11182055 25%,#111820bd 100%)}
+.studio-overline{color:#8db9dc;letter-spacing:.28em;font-size:clamp(10px,.8vw,13px);font-weight:700}
+.studio-copy h1{margin:24px 0 0;font-size:clamp(52px,6.2vw,112px);line-height:.88;letter-spacing:-.065em;font-weight:400;color:#f4f7fb}
+.studio-copy h1 span{display:block;color:#8ebde2;font-weight:300}
+.studio-copy h2{font-size:clamp(20px,2.1vw,34px);font-weight:400;color:#b7ccde;letter-spacing:.02em;margin:22px 0 12px}
+.studio-copy p{font-size:clamp(14px,1.18vw,18px);color:#aabed0;line-height:1.65;max-width:480px;margin:0}
+.studio-actions{display:flex;flex-wrap:wrap;gap:13px;margin:36px 0 22px}
+.studio-actions a{display:flex;gap:28px;align-items:center;justify-content:space-between;text-decoration:none;padding:15px 24px;border-radius:11px;font-size:14px;font-weight:650;transition:transform .2s,box-shadow .2s,border-color .2s}
+.studio-actions a:first-child{background:linear-gradient(120deg,#93bdde,#648dae);color:#0c1925;box-shadow:0 6px 28px #477ca533}
+.studio-actions a:last-child{border:1px solid #648dae;background:#1c2c3b88;color:#e2eff8}
+.studio-actions a:hover{transform:translateY(-3px);box-shadow:0 0 25px #6dabdc70}
+.studio-tech{font-size:12px;letter-spacing:.1em;color:#9cb4c9;line-height:1.7}.studio-scroll{margin-top:8vh;color:#678ca9;font-size:11px;letter-spacing:.16em}
+.studio-next{background:#111820!important;color:#a6b7c9;border-color:var(--line)!important}
+@keyframes studio-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes studio-respond{0%{transform:translateY(0) rotate(0)}48%{transform:translateY(-13px) rotate(-1.5deg)}100%{transform:translateY(0) rotate(0)}}
+/* The existing full-body frames remain in use; their old magenta illumination is subdued. */
+.abertura360{background:radial-gradient(circle at 25% 30%,#294b68 0%,transparent 40%),linear-gradient(130deg,#182838,#0b131d)!important}
+.abertura360-glow-1,.abertura360-glow-2{background:#648dae!important;opacity:.22!important;filter:blur(95px)!important}
+.abertura360-grid{opacity:.14!important}
+.abertura360-frame{filter:hue-rotate(89deg) saturate(.55) drop-shadow(0 23px 45px #030c18aa)!important}
+.abertura360-conteudo h1,.abertura360-eyebrow{color:#eaf4fb!important}
+.abertura360-botao{background:linear-gradient(125deg,#a6b7c9,#648dae)!important;color:#111820!important;box-shadow:0 8px 29px #648dae40!important}
+.abertura360-idiomas{background:#162431dd!important;border-color:var(--line)!important}
+.abertura360-idiomas button.ativo{background:#648dae!important;color:#111820!important}
+.abertura360-personagem{animation:cinematic-arrival 6s cubic-bezier(.19,.72,.22,1) both;transform-origin:bottom center}
+.abertura360-personagem--pulada{animation:none!important;opacity:1!important;transform:none!important}
+.abertura360-pular{position:absolute;top:27px;left:30px;z-index:10003;border:1px solid #7f9cb466;border-radius:999px;padding:10px 17px;background:#152431bb;color:#d9e7f4;cursor:pointer;font:600 12px 'Segoe UI',Arial,sans-serif}
+.abertura360-pular:disabled{opacity:.55;cursor:default}
+@keyframes cinematic-arrival{0%{opacity:0;transform:translateX(-15%) scale(.91)}18%{opacity:1}65%{transform:translateX(1%) scale(1.025)}85%,100%{opacity:1;transform:translateX(0) scale(1)}}
+/* Inner pages — neutralize the previous saturated-magenta surfaces. */
+.pagina-abertura,.pagina-abertura-viva,.sobre-experiencia,.projetos-experiencia,.contato-experiencia{background-color:#111820!important;background-image:radial-gradient(circle at 80% 8%,#42648323,transparent 48%)!important}
+.personagem-cena,.personagem-pagina,.experiencia-destaque__card,.sobre-experiencia__painel,.contato-experiencia__painel,.contato-experiencia__editor,.card-projeto,.card{background:linear-gradient(145deg,#223140,#17232f)!important;border-color:var(--line)!important;box-shadow:0 18px 50px #020a1444!important}
+.personagem-cena__figura{aspect-ratio:1.25!important;background:radial-gradient(ellipse at 50% 27%,#2b506c,#101d2a 72%)}
+.personagem-cena__figura::after{background:linear-gradient(transparent,#17232f)!important}
+.personagem-cena__pose{object-fit:contain!important;object-position:center bottom!important;filter:hue-rotate(89deg) saturate(.55)!important}
+.personagem-cena__texto{background:#17232f;color:#e8f0f7}
+.personagem-cena__assinatura{color:#8dbce1!important}
+.personagem-cena__texto p{color:#c0d1df!important}
+.vitrine,.sobre-experiencia,.contato-experiencia{background:radial-gradient(circle at 87% 8%,#42648322,transparent 42%),#111820!important}
+.vitrine__tag,.vitrine__cabecalho h2 em,.vitrine__final h3 em,.vitrine__contador strong,.vitrine__card-tipo,.vitrine__final div>span{color:#93bfdf!important}
+.vitrine__cabecalho p,.vitrine__card-texto,.vitrine__contador span,.vitrine__card-frase{color:#b7c9d9!important}
+.vitrine__filtro{background:#202d3b!important;color:#d5e4f0!important;border-color:var(--line)!important}
+.vitrine__filtro--ativo{background:#648dae!important;color:#111820!important;border-color:#648dae!important}
+.vitrine__card{background:linear-gradient(155deg,#253b4f,#172633)!important;border:1px solid var(--line)!important;box-shadow:0 20px 44px #030b1744!important}
+.vitrine__card:hover{border-color:#83badd!important;box-shadow:0 26px 65px #386e9844!important}
+.vitrine__card-topo,.vitrine__status,.vitrine__card-base{color:#aabfd1!important}
+.vitrine__status i{background:#7eb7dc!important;box-shadow:0 0 10px #648dae!important}
+.vitrine__simbolo{color:#a8d0ea!important;text-shadow:0 0 45px #648dae55!important}
+.vitrine__seta{border-color:#648dae99!important}
+.vitrine__final>a{background:linear-gradient(115deg,#a6b7c9,#648dae)!important;color:#111820!important}
+.sobre-experiencia__botao,.contato-experiencia__principal{border-radius:12px!important}
+.sobre-experiencia__painel-topo,.sobre-experiencia__resposta-numero,.sobre-experiencia__ponto,.experiencia-destaque__icone{color:#94c3e4!important}
+.sobre-experiencia__chip{background:#223c53aa!important;color:#d4e5f3!important;border-color:var(--line)!important}
+.sobre-experiencia__chip--ativo{background:#648dae!important;color:#111820!important;border-color:#648dae!important}
+.sobre-experiencia__resposta{background:#1b3143!important;border-color:var(--line)!important}
+.contato-experiencia__eyebrow,.contato-experiencia__painel-cabecalho,.contato-experiencia__editor-cabecalho,.contato-experiencia__emoji{color:#a5c9e4!important}
+.contato-experiencia__opcao{background:#1c3042!important;color:#e4edf5!important;border-color:var(--line)!important}
+.contato-experiencia__opcao:hover,.contato-experiencia__opcao--ativa{background:#28465f!important;border-color:#8cbbe0!important}
+.contato-experiencia__github{color:#a5c9e4!important}
+.pagina-abertura__texto h1 em{color:#8ebde2!important;background:none!important;-webkit-text-fill-color:#8ebde2!important}
+.proxima-pagina{background:#111820!important;border-color:var(--line)!important}
+.proxima-pagina__link{border-color:var(--line)!important;background:#182938!important;color:#e5f0f8!important}
+.experiencia-destaque__card:hover,.card-projeto:hover,.personagem-cena:hover{border-color:#648dae!important;box-shadow:0 20px 52px #406b9333!important}
+.contato-experiencia__principal,.sobre-experiencia__botao,.sobre-botao,.botao-projetos{background:linear-gradient(120deg,#a6b7c9,#648dae)!important;color:#101a25!important;box-shadow:none!important}
+.contato-experiencia__intro em,.experiencia-destaque__cabecalho h2 em{background:none!important;color:#8ab9da!important;-webkit-text-fill-color:#8ab9da!important}
+.contato-experiencia__editor input,.contato-experiencia__editor textarea{background:#111e2b!important;border-color:var(--line)!important;color:#eef5fa!important}
+.contato-experiencia__editor input:focus,.contato-experiencia__editor textarea:focus{border-color:#8bb9d9!important;box-shadow:0 0 0 3px #648dae2c!important}
+.personagem-cena__acoes button,.personagem-pagina__acoes button{background:#28415a77!important;border-color:#648dae!important;color:#e0effa!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #a6dbff!important;outline-offset:3px}
+@media(max-width:780px){.studio-hero{display:flex;flex-direction:column;min-height:auto}.studio-visual{height:min(94vw,510px);min-height:0;order:0}.studio-copy{order:1;padding:20px 24px 56px;background:#111820}.studio-window{width:100%;height:42%;top:0}.studio-character{left:12%;width:77%;height:125%;bottom:-23%}.studio-hologram{top:16%;left:3%;width:35%;padding:12px 9px;gap:6px}.studio-hologram span{font-size:9px}.studio-robot{transform:scale(.7);left:4%;bottom:7%}.studio-copy h1{font-size:clamp(54px,13vw,88px)}.studio-copy h2{margin-top:18px}.studio-copy p{max-width:550px}.studio-actions{margin:25px 0}.studio-scroll{margin-top:15px}.studio-speech{bottom:13%;left:42%;font-size:11px;max-width:50%}}
+@media(prefers-reduced-motion:reduce){.studio-character,.abertura360-personagem{animation:none!important}.studio-actions a{transition:none!important}.abertura360-frame{transition:none!important}}
+/* CORREÇÕES DO VISUAL TECNOLÓGICO */
+
+/* Recupera as cores naturais da personagem */
+.studio-character img {
+  filter: none !important;
+}
+
+/* Remove o rosa do menu */
+.navegacao-links a.ativo {
+  background: linear-gradient(120deg, #648DAE, #A6B7C9) !important;
+  color: #111820 !important;
+}
+
+/* Iluminação azul ao passar o mouse */
+.navegacao-links a:hover {
+  background: rgba(100, 141, 174, 0.18) !important;
+  color: #A6B7C9 !important;
+}
+
+/* Mantém o fundo grafite */
+.portfolio-com-paginas {
+  background: #111820 !important;
+}
+/* Corrige a cabeça cortada no computador */
+.studio-character {
+  height: 105% !important;
+  bottom: -13% !important;
+}
+
+/* Corrige a posição no celular */
+@media (max-width: 780px) {
+  .studio-character {
+    height: 112% !important;
+    bottom: -18% !important;
+  }
+}
+/* Corrige a cor da personagem na abertura */
+.abertura360-frame {
+  filter: none !important;
+}
+/* Posicionamento do holograma de tecnologias */
+.studio-hologram {
+  left: 8% !important;
+  top: 24% !important;
+  width: min(38%, 230px) !important;
+  transform: none !important;
+}
+
+@media (max-width: 780px) {
+  .studio-hologram {
+    left: 4% !important;
+    top: 18% !important;
+    width: 38% !important;
+  }
+}
+/* Robô tecnológico interativo */
+.studio-robot {
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.studio-robot:hover {
+  transform: translateY(-8px) rotate(-5deg);
+  border-color: #A6B7C9;
+  box-shadow:
+    0 0 22px rgba(100, 141, 174, 0.7),
+    0 0 45px rgba(100, 141, 174, 0.3);
+}
+
+.studio-robot:active {
+  transform: translateY(-3px) scale(0.95);
+}
+
+.studio-robot:focus-visible {
+  outline: 2px solid #A6B7C9;
+  outline-offset: 5px;
+}
+/* ROBÔ FUTURISTA */
+
+.robot-premium {
+  position: absolute;
+  z-index: 12;
+  left: 7%;
+  bottom: 9%;
+  width: 112px;
+  height: 132px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transform-origin: center bottom;
+  animation: robot-flutuar 3.5s ease-in-out infinite;
+}
+
+.robot-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: none;
+}
+
+.robot-premium__antena {
+  position: absolute;
+  left: 55px;
+  top: 0;
+  width: 4px;
+  height: 19px;
+  border-radius: 4px;
+  background: #A6B7C9;
+}
+
+.robot-premium__antena::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #9BD8FF;
+  box-shadow: 0 0 16px #648DAE;
+  animation: robot-pulsar 1.8s infinite;
+}
+
+.robot-premium__cabeca {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 13px;
+  width: 86px;
+  height: 65px;
+  border: 2px solid #A6B7C9;
+  border-radius: 22px 22px 19px 19px;
+  background: linear-gradient(145deg, #7699B6, #263B50 65%, #111820);
+  box-shadow:
+    inset 0 3px 7px #ffffff44,
+    0 10px 25px #0008,
+    0 0 22px #648DAE66;
+}
+
+.robot-premium__visor {
+  position: absolute;
+  inset: 16px 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border: 1px solid #648DAE;
+  border-radius: 12px;
+  background: #081722;
+  box-shadow: inset 0 0 14px #3879A655;
+}
+
+.robot-premium__olho {
+  width: 12px;
+  height: 15px;
+  border-radius: 50%;
+  background: #A8E4FF;
+  box-shadow: 0 0 12px #76CFFF;
+  animation: robot-piscar 5s infinite;
+}
+
+.robot-premium__corpo {
+  position: absolute;
+  top: 77px;
+  left: 25px;
+  width: 63px;
+  height: 48px;
+  border: 2px solid #648DAE;
+  border-radius: 13px 13px 18px 18px;
+  background: linear-gradient(135deg, #486A86, #172839);
+}
+
+.robot-premium__nucleo {
+  position: absolute;
+  left: 21px;
+  top: 11px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #A8E4FF;
+  box-shadow: 0 0 18px #76CFFF;
+}
+
+.robot-premium__braco {
+  position: absolute;
+  top: 84px;
+  width: 15px;
+  height: 36px;
+  border: 1px solid #648DAE;
+  border-radius: 10px;
+  background: linear-gradient(#6385A0, #233B50);
+}
+
+.robot-premium__braco--esq {
+  left: 8px;
+  transform: rotate(15deg);
+}
+
+.robot-premium__braco--dir {
+  right: 8px;
+  transform: rotate(-15deg);
+}
+
+.robot-mensagem {
+  position: absolute;
+  z-index: 20;
+  left: 22%;
+  bottom: 15%;
+  width: min(320px, 70%);
+  padding: 20px;
+  border: 1px solid #648DAE;
+  border-radius: 14px;
+  background: rgba(17, 30, 43, 0.96);
+  color: #DCEBF6;
+  box-shadow: 0 0 35px #648DAE55;
+  backdrop-filter: blur(12px);
+  animation: robot-mensagem-entrar .3s ease-out;
+}
+
+.robot-mensagem strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: #9CCFF1;
+}
+
+.robot-mensagem p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.robot-mensagem button {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: #A6B7C9;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes robot-flutuar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes robot-pulsar {
+  50% { opacity: .45; }
+}
+
+@keyframes robot-piscar {
+  0%, 45%, 49%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(.12); }
+}
+
+@keyframes robot-mensagem-entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 780px) {
+  .robot-premium {
+    left: 4%;
+    bottom: 8%;
+    scale: .72;
+  }
+
+  .robot-mensagem {
+    left: 25%;
+    bottom: 12%;
+    width: 68%;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-premium,
+  .robot-premium__antena::before,
+  .robot-premium__olho {
+    animation: none;
+  }
+}
+/* Holograma interativo */
+
+.studio-hologram--interativo {
+  pointer-events: auto;
+  z-index: 15;
+}
+
+.studio-hologram--interativo button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #D6E8F7;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-align: left;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.studio-hologram--interativo button:hover,
+.studio-hologram--interativo button.tech-ativo {
+  border-color: #648DAE;
+  background: rgba(100, 141, 174, .2);
+  box-shadow: 0 0 15px rgba(100, 141, 174, .2);
+}
+
+.studio-hologram__detalhe {
+  padding: 12px;
+  border-top: 1px solid #648DAE;
+  color: #A6B7C9;
+  font-size: 11px;
+  line-height: 1.6;
+  animation: robot-mensagem-entrar .3s ease-out;
+}
+/* Movimento cinematográfico do estúdio */
+
+.studio-grid {
+  animation: studio-grid-vivo 12s ease-in-out infinite alternate;
+}
+
+.studio-window {
+  animation: studio-luz-viva 7s ease-in-out infinite alternate;
+}
+
+.studio-hologram {
+  animation: studio-holograma-vivo 5s ease-in-out infinite;
+}
+
+@keyframes studio-grid-vivo {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.65;
+  }
+}
+
+@keyframes studio-luz-viva {
+  from {
+    filter: brightness(0.85);
+  }
+  to {
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes studio-holograma-vivo {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-grid,
+  .studio-window,
+  .studio-hologram {
+    animation: none;
+  }
+}
+/* =================================
+   TRANSIÇÕES CINEMATOGRÁFICAS
+================================= */
+
+.troca-pagina {
+  animation: pagina-entrada-cinema 0.7s cubic-bezier(
+    0.22, 1, 0.36, 1
+  ) both;
+}
+
+@keyframes pagina-entrada-cinema {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Entrada suave dos títulos */
+.pagina-abertura__texto {
+  animation: titulo-cinema 0.85s ease-out both;
+}
+
+@keyframes titulo-cinema {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .troca-pagina,
+  .pagina-abertura__texto {
+    animation: none !important;
+  }
+}
+/* Corrige a cor da personagem nas páginas internas */
+
+.personagem-cena,
+.personagem-cena__figura,
+.personagem-cena__pose {
+  filter: none !important;
+}
+
+.personagem-cena__pose {
+  -webkit-filter: none !important;
+}
+/* ENTRADA CINEMATOGRÁFICA DA PERSONAGEM */
+
+.pagina-abertura-viva .personagem-cena__figura {
+  animation: personagem-entrada 1.2s cubic-bezier(
+    0.22, 1, 0.36, 1
+  ) both;
+}
+
+@keyframes personagem-entrada {
+  0% {
+    opacity: 0;
+    transform: translateX(65px) scale(0.94);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Entrada mais leve no celular */
+@media (max-width: 780px) {
+  .pagina-abertura-viva .personagem-cena__figura {
+    animation-duration: 0.7s;
+  }
+
+  @keyframes personagem-entrada {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .pagina-abertura-viva .personagem-cena__figura {
+    animation: none !important;
+  }
+}
+/* MOVIMENTOS NATURAIS DA PERSONAGEM */
+
+/* Página inicial */
+.studio-character img {
+  animation: personagem-respiracao 5s ease-in-out infinite;
+}
+
+/* Sobre Mim, Projetos e Contato */
+.personagem-cena__pose {
+  animation: personagem-respiracao 5s ease-in-out infinite;
+}
+
+/* Pequenos movimentos de respiração */
+@keyframes personagem-respiracao {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* Movimento mais discreto no celular */
+@media (max-width: 780px) {
+  @keyframes personagem-respiracao {
+    0%, 100% {
+      translate: 0 0;
+    }
+
+    50% {
+      translate: 0 -2px;
+    }
+  }
+}
+
+/* Respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .studio-character img,
+  .personagem-cena__pose {
+    animation: none !important;
+  }
+}
+/* Piscada natural, alinhada à personagem original */
+
+
+
+.studio-character .studio-eyes-closed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+
+  animation:
+    personagem-respiracao 5s ease-in-out infinite,
+    piscar-azul 5.6s linear infinite;
+}
+
+@keyframes piscar-azul {
+  0%, 47%, 50%, 100% {
+    opacity: 0;
+  }
+
+  47.5%, 49.5% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-character .studio-eyes-closed {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+/* PISCADA NAS PÁGINAS INTERNAS */
+
+.personagem-cena__figura {
+  position: relative;
+}
+
+.personagem-cena__pose--piscada {
+  pointer-events: none !important;
+  z-index: 2;
+
+  animation:
+    personagem-respiracao 5s ease-in-out infinite,
+    piscar-azul 5.6s linear infinite !important;
+}
+
+/* A imagem de reação permanece acima da piscada */
+.personagem-cena__pose--reacao {
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personagem-cena__pose--piscada {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+/* Desativa a piscada desalinhada nas páginas internas */
+.personagem-cena__pose--piscada {
+  display: none !important;
+}
+dialog.modal-conteudo {
+  position: fixed;
+  margin: auto;
+  width: min(90vw, 560px);
+  max-height: 90dvh;
+  background: var(--panel);
+  color: #eef6ff;
+  border-color: var(--line);
+  box-shadow: 0 22px 80px #050d19aa;
+}
+dialog.modal-conteudo::backdrop { background: #050d19cf; }
+dialog.modal-conteudo a { display: inline-block; margin-top: 20px; color: #b6deff; }
+body:has(dialog[open]) { overflow: hidden; }
+.voz-toggle[hidden] { display: none; }
+.abertura360 { overflow-y: auto; }
+@media (max-width: 980px) {
+  .abertura360-area { height: auto; min-height: 100dvh; padding-top: 68px; }
+  .abertura360-personagem { min-height: 0; height: clamp(145px, 36dvh, 390px); }
+  .abertura360-conteudo h1 { font-size: clamp(32px, 10vw, 68px); }
+  .abertura360-acoes { margin-top: 16px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.studio-character { position: absolute; left: 24%; }
+.abertura360-subtitulo, .assistente-texto strong { color: #addbff !important; }
+.assistente-secao, .navegacao-links.abertos {
+  background: #142435 !important;
+  border-color: #486782 !important;
+}
+.assistente-secao .assistente-acao, .assistente-secao .assistente-simbolo {
+  background: #25435c !important;
+  border-color: #648dae !important;
+  color: #edf6ff !important;
+}
+@media (max-width: 780px) {
+  .studio-hero .studio-visual { margin-top: 0; height: clamp(345px, 94vw, 510px); }
+  .studio-character { left: 28%; }
+  .studio-hologram { top: 5% !important; width: 41% !important; }
+  .studio-visual .studio-robot { left: auto !important; right: 2%; bottom: 6%; }
+  .studio-visual .robot-mensagem { left: 4%; right: auto; max-width: 68%; }
+  .studio-hero .studio-copy h1 { font-size: clamp(36px, 10vw, 68px); }
+  .studio-copy h1 span { display: inline; }
+}
+@media (max-height: 660px) and (max-width: 980px) {
+  .abertura360-dica { display: none; }
+  .abertura360-descricao { font-size: 14px; line-height: 1.45; margin-top: 10px; }
+  .abertura360-area { gap: 10px; padding-bottom: 16px; }
+}

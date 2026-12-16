@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
-const IdiomaContexto = createContext(null)
+import { IdiomaContexto } from './useIdioma'
 
 export function IdiomaProvider({ children }) {
   const [idioma, setIdioma] = useState(() => {
@@ -15,9 +15,4 @@ export function IdiomaProvider({ children }) {
     try { localStorage.setItem('ik-idioma', idioma) } catch { /* Navegação privada */ }
   }, [idioma])
   return <IdiomaContexto.Provider value={{ idioma, setIdioma, en: idioma === 'en' }}>{children}</IdiomaContexto.Provider>
-}
-export function useIdioma() {
-  const valor = useContext(IdiomaContexto)
-  if (!valor) throw new Error('useIdioma precisa de IdiomaProvider')
-  return valor
 }

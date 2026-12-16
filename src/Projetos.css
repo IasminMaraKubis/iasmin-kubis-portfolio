@@ -12,7 +12,7 @@
 .vitrine__filtro { padding:11px 19px; border:1px solid #d387e24b; border-radius:99px; color:#efdef8; background:#ffffff07; cursor:pointer; font:inherit; font-size:13px; transition:background .25s,transform .25s,color .25s; }
 .vitrine__filtro:hover { transform:translateY(-3px); background:#d36cd31f; }
 .vitrine__filtro--ativo { background:linear-gradient(120deg,#ff73cc,#b269ff); color:#220b2c; border-color:transparent; font-weight:800; }
-.vitrine__grade { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:19px; max-width:1420px; margin:auto; }
+.vitrine__grade { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:19px; max-width:1420px; margin:auto; }
 .vitrine__card { position:relative; display:flex; flex-direction:column; align-items:stretch; overflow:hidden; min-height:500px; padding:28px; border:1px solid #ec85f13c; border-radius:24px; color:white; text-align:left; cursor:pointer; font:inherit; background:radial-gradient(circle at 74% 27%,#ec5cd628,transparent 38%),linear-gradient(155deg,#28123a,#150923); box-shadow:0 20px 42px #00000026; transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; animation:vitrine-entrar .48s both; animation-delay:calc(var(--item) * 85ms); }
 .vitrine__card::after { content:''; pointer-events:none; position:absolute; top:-50%; left:-110%; width:90%; height:200%; transform:rotate(20deg); background:linear-gradient(90deg,transparent,#ffffff0f,transparent); transition:left .6s; }
 .vitrine__card:hover { transform:translateY(-10px); border-color:#fb87e3; box-shadow:0 26px 62px #a940ad38; }
