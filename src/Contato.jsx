@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useIdioma } from './useIdioma'
 import './Contato.css'
 
-const EMAIL_CONTATO = import.meta.env.VITE_CONTACT_EMAIL?.trim()
+const EMAIL_CONTATO = import.meta.env.VITE_CONTACT_EMAIL?.trim() ?? 'iasmin.kubis@outlook.com'
 const GITHUB = 'https://github.com/IasminMaraKubis'
 const assuntos = [
   { id:'projeto', emoji:'✦', pt:['Tenho uma ideia','Vamos transformar uma ideia em algo real.'], en:['I have an idea','Let’s turn an idea into something real.'] },
@@ -35,7 +35,11 @@ export default function Contato() {
       <label htmlFor="contato-nome">{en ? 'What should I call you?' : 'Como posso chamar você?'}</label><input id="contato-nome" value={nome} maxLength={80} onChange={e => { setNome(e.target.value); setCopiado(false) }} placeholder={en ? 'Your name (optional)' : 'Seu nome (opcional)'} autoComplete="name" />
       <label htmlFor="contato-mensagem">{en ? 'What would you like to discuss?' : 'O que vamos conversar?'}</label><textarea id="contato-mensagem" rows={6} maxLength={2000} value={mensagem} onChange={e => { setMensagem(e.target.value); setErro(''); setCopiado(false) }} placeholder={en ? 'Hi, Iasmin! I visited your portfolio and...' : 'Oi, Iasmin! Passei pelo seu portfólio e...'} /><div className="contato-experiencia__contador">{mensagem.length} / 2000 {en ? 'characters' : 'caracteres'}</div>
       {erro && <p className="contato-experiencia__erro" role="alert">{erro}</p>}
-      <div className="contato-experiencia__acoes">{EMAIL_CONTATO ? <a href={mailto} className="contato-experiencia__principal">{en ? 'Open email app' : 'Abrir no e-mail'} ↗</a> : <button type="button" onClick={copiar} className="contato-experiencia__principal">{copiado ? (en ? 'Copied ✓' : 'Mensagem copiada ✓') : (en ? 'Copy message' : 'Copiar mensagem')} ↗</button>}<span>{EMAIL_CONTATO ? (en ? 'Opens your email app.' : 'Abre seu aplicativo de e-mail.') : (en ? 'Copying saves a draft. You’ll need to send it separately.' : 'Copiar salva o texto. Você ainda precisa enviar a mensagem pelo canal de sua escolha.')}</span></div>
+      <div className="contato-experiencia__acoes">
+        {EMAIL_CONTATO && <a href={mailto} className="contato-experiencia__principal">{en ? 'Open email app' : 'Abrir no e-mail'} ↗</a>}
+        <button type="button" onClick={copiar} className="contato-experiencia__principal">{copiado ? (en ? 'Copied ✓' : 'Mensagem copiada ✓') : (en ? 'Copy message' : 'Copiar mensagem')}</button>
+        <span>{EMAIL_CONTATO || (en ? 'Send the copied text separately.' : 'Envie o texto copiado pelo canal de sua escolha.')}</span>
+      </div>
     </div></div><p className="contato-experiencia__rodape">{en ? 'BUILT WITH CODE, CURIOSITY, AND PERSONALITY' : 'FEITO COM CÓDIGO, CURIOSIDADE E PERSONALIDADE'} <span aria-hidden="true">✳</span></p>
   </section>
 }

@@ -9,7 +9,7 @@ Use `npm run lint`, `npm run build` e `npm run preview` para validar a versão d
 
 ## Contato
 
-Para abrir o aplicativo de e-mail do visitante, configure `VITE_CONTACT_EMAIL` em um arquivo .env local ou nas variáveis da Vercel e gere o build novamente. O endereço fica público. Sem essa variável, o visitante pode copiar a mensagem e acessar o GitHub. O site não envia e-mails por conta própria.
+O botão de contato abre um rascunho no aplicativo de e-mail do visitante. O endereço público padrão é iasmin.kubis@outlook.com. Para alterá-lo, configure `VITE_CONTACT_EMAIL` no .env ou na Vercel e gere o build novamente. Um valor vazio oculta o endereço e mantém a opção de copiar a mensagem.
 
 ## Publicação
 
