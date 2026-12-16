@@ -13,4 +13,4 @@ O botão de contato abre um rascunho no aplicativo de e-mail do visitante. O end
 
 ## Publicação
 
-A saída do Vite fica em `dist/`. O arquivo `vercel.json` permite abrir diretamente /sobre, /projetos e /contato. A abertura animada aparece na primeira visita à página inicial da sessão.
+A saída do Vite fica em `dist/`. O arquivo `vercel.json` permite abrir diretamente /sobre, /projetos e /contato. A abertura animada é opcional e pode ser acessada na página inicial.

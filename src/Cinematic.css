@@ -748,3 +748,35 @@ body:has(dialog[open]) { overflow: hidden; }
   .abertura360-descricao { font-size: 14px; line-height: 1.45; margin-top: 10px; }
   .abertura360-area { gap: 10px; padding-bottom: 16px; }
 }
+
+.ver-abertura {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  color: #adc8df;
+  font: inherit;
+  font-size: 14px;
+  border: 0;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.ver-abertura:hover { color: white; }
+.studio-visual .robot-premium { animation: none; scale: .78; opacity: .82; }
+.studio-visual .robot-premium:hover, .studio-visual .robot-premium:focus-visible { opacity: 1; }
+.studio-character, .studio-character img:first-child, .personagem-cena__pose { animation: none; }
+.entregas { max-width: 1420px; margin: auto auto 80px; }
+.entregas h2 { font-size: clamp(30px, 4vw, 58px); line-height: 1.1; letter-spacing: -.04em; margin: 18px 0 36px; }
+.entregas > div { display: grid; grid-template-columns: 30% 1fr; gap: 5%; border-top: 1px solid #395269; padding: 25px 0; }
+.entregas h3 { margin: 0; color: #aed6f6; font-size: 20px; }
+.entregas p { margin: 0; max-width: 68ch; line-height: 1.7; color: #cedce9; }
+@media(max-width:780px) {
+  .pagina-inicio.studio-page { padding-top: 0; }
+  .studio-hero .studio-copy { order: -1; padding: 38px 6% 22px; background: transparent; }
+  .studio-hero .studio-window { top: auto; bottom: 0; }
+  .studio-hero .studio-actions { margin: 20px 0 14px; gap: 10px; }
+  .studio-hero .studio-actions a { padding: 14px 12px; gap: 9px; font-size: 13px; }
+  .ver-abertura { margin-top: 10px; }
+  .entregas > div { grid-template-columns: 1fr; gap: 12px; }
+}

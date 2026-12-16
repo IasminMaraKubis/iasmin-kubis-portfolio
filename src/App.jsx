@@ -15,9 +15,9 @@ const textos = {
     welcome: 'Bem-vindo ao meu estúdio digital.',
     falas: ['Que bom ter você por aqui!', 'Sou desenvolvedora de software e estudo Engenharia de Software.', 'Já trabalhei com integrações de APIs e interfaces responsivas.', 'Conheça meus projetos!'],
     projects: 'Ver meus projetos', contact: 'Falar comigo', explore: 'Explore meu universo',
-    heroEyebrow: 'OLÁ, EU SOU', heroRole: 'Desenvolvedora de Software', heroStatement: 'Transformo ideias em experiências digitais com identidade.', heroTech: 'Java · Spring Boot · APIs · Desenvolvimento Web', heroMobileTitle: 'Código, criatividade e personalidade.',
+    heroEyebrow: 'OLÁ, EU SOU', heroRole: 'Desenvolvedora de Software', heroStatement: 'Desde 2023, desenvolvo marketplaces de imóveis e veículos para o Brasil e o exterior, com versões web e mobile, integrações de pagamento e testes automatizados.', heroTech: 'Java · Spring Boot · APIs · Desenvolvimento Web', heroMobileTitle: 'Código, criatividade e personalidade.',
     projectsHint: 'Conheça meus projetos.', contactHint: 'Vamos conversar.',
-    projetosTop: '02 / O QUE CRIO', projetosTitle: ['Ideias em ', 'movimento.'], projetosDesc: 'Integrações reais, interfaces web e projetos em evolução.',
+    projetosTop: '02 / O QUE CRIO', projetosTitle: ['Projetos e ', 'experiência.'], projetosDesc: 'Conheça meu trabalho na Sobieski e explore o código dos meus projetos pessoais.',
     contatoTop: '03 / VAMOS CONVERSAR', contatoTitle: ['O próximo projeto ', 'pode começar aqui.'], contatoDesc: 'Adoro conhecer pessoas, trocar ideias e criar novas possibilidades.',
     next: 'Próxima parada', nextProjects: 'Conheça meus projetos', backLabel: 'Voltar ao começo', back: 'Meu universo digital',
     brand: 'IASMIN · INTERATIVA ✦', react: 'Interagir com Iasmin',
@@ -27,19 +27,16 @@ const textos = {
       contato: ['Uma conversa pode criar algo incrível', 'Tem uma ideia? Quero ouvir você.', 'Gosto de transformar ideias em projetos.']
     },
     talk: 'Conversar', backStart: 'Voltar ao início', notFound: 'Página não encontrada.',
-    toast: {
-      '/projetos': ['Abra um projeto para ver o código no GitHub.', '/contato', 'Vamos conversar →'],
-      '/contato': ['Vamos conversar sobre tecnologia e oportunidades.', '/', 'Voltar ao início ↑']
-    }
+
   },
   en: {
     menu: ['Home', 'About', 'Projects', 'Contact'], menuLabel: 'Open menu', home: 'Home',
     welcome: 'Welcome to my digital studio.',
     falas: ['Glad you are here!', 'I am a software developer studying Software Engineering.', 'I have worked with API integrations and responsive interfaces.', 'Take a look at my projects!'],
     projects: 'View my projects', contact: 'Get in touch', explore: 'Explore my universe',
-    heroEyebrow: 'HI, I’M', heroRole: 'Software Developer', heroStatement: 'I turn ideas into distinctive digital experiences.', heroTech: 'Java · Spring Boot · APIs · Web Development', heroMobileTitle: 'Code, creativity and personality.',
+    heroEyebrow: 'HI, I’M', heroRole: 'Software Developer', heroStatement: 'Since 2023, I’ve worked on real estate and automotive marketplaces for Brazilian and international markets, building web and mobile interfaces, integrating payments and automating tests.', heroTech: 'Java · Spring Boot · APIs · Web Development', heroMobileTitle: 'Code, creativity and personality.',
     projectsHint: 'Explore my projects.', contactHint: 'Let’s talk.',
-    projetosTop: '02 / WHAT I BUILD', projetosTitle: ['Ideas in ', 'motion.'], projetosDesc: 'Real-world integrations, web interfaces, and projects in progress.',
+    projetosTop: '02 / WHAT I BUILD', projetosTitle: ['Projects and ', 'experience.'], projetosDesc: 'Explore my work at Sobieski and browse the source code of my personal projects.',
     contatoTop: '03 / LET’S TALK', contatoTitle: ['The next project ', 'could start here.'], contatoDesc: 'I love meeting people, exchanging ideas, and building new possibilities.',
     next: 'Up next', nextProjects: 'Explore my projects', backLabel: 'Back to the beginning', back: 'My digital universe',
     brand: 'IASMIN · INTERACTIVE ✦', react: 'Interact with Iasmin',
@@ -49,10 +46,7 @@ const textos = {
       contato: ['A conversation can spark something great', 'Have an idea? I would love to hear it.', 'I enjoy turning ideas into projects.']
     },
     talk: 'Let’s talk', backStart: 'Back to home', notFound: 'Page not found.',
-    toast: {
-      '/projetos': ['Open a project to view the code on GitHub.', '/contato', 'Get in touch →'],
-      '/contato': ['Let’s talk about technology and opportunities.', '/', 'Back to home ↑']
-    }
+
   }
 }
 function useTexto() { const { idioma } = useIdioma(); return textos[idioma] }
@@ -124,7 +118,7 @@ frase.volume = 1
   </header>
 }
 
-function Inicio() {
+function Inicio({ apresentar }) {
   const { en } = useIdioma()
   const t = useTexto()
   const [fala, setFala] = useState('')
@@ -233,11 +227,15 @@ function Inicio() {
         <h2>{t.heroRole}</h2>
         <p>{t.heroStatement}</p>
         <div className="studio-actions">
-          <Link to="/projetos" onMouseEnter={() => reagir(t.projectsHint)}>{t.projects}<span aria-hidden="true">↗</span></Link>
-          <Link to="/sobre">{t.menu[1]}<span aria-hidden="true">→</span></Link>
+          <Link to="/projetos">{t.projects}<span aria-hidden="true">↗</span></Link>
+          <a href={en ? '/Iasmin-Kubis-EN.pdf' : '/Iasmin-Kubis-PT.pdf'} download>
+            {en ? 'Download résumé' : 'Baixar currículo'} <span aria-hidden="true">↓</span>
+          </a>
         </div>
         <span className="studio-tech">{t.heroTech}</span>
-        <span className="studio-scroll">01 / 04 · {t.explore}</span>
+        <button className="ver-abertura" type="button" onClick={apresentar}>
+          <span aria-hidden="true">▷</span> {en ? 'Watch animated intro' : 'Ver apresentação animada'}
+        </button>
       </div>
     </div>
     <div className="convite-explorar studio-next"><span>{t.explore}</span><Link to="/sobre" aria-label={t.menu[1]}>↓</Link></div>
@@ -316,31 +314,14 @@ function TrocaDePagina() {
   const { idioma } = useIdioma()
   const location = useLocation()
   const t = useTexto()
-  const [mostrarAbertura, setMostrarAbertura] = useState(() => {
-    if (location.pathname !== '/') return false
-    try { return sessionStorage.getItem('abertura360-iasmin') !== 'ok' }
-    catch { return true }
-  })
-  function fecharAbertura() {
-    try { sessionStorage.setItem('abertura360-iasmin', 'ok') } catch { /* armazenamento bloqueado */ }
-    setMostrarAbertura(false)
-  }
+  const [mostrarAbertura, setMostrarAbertura] = useState(false)
   useEffect(() => {
     window.scrollTo(0, 0)
     const pagina = t.menu[rotas.indexOf(location.pathname)] || t.notFound
     document.title = pagina + ' | Iasmin Kubis'
   }, [location.key, location.pathname, t])
-  if (mostrarAbertura) return <Abertura360 onFinish={fecharAbertura} />
+  if (mostrarAbertura) return <Abertura360 onFinish={() => setMostrarAbertura(false)} />
   return <main className="portfolio portfolio-com-paginas">
-    <Navegacao key={location.key + idioma} /><div className="troca-pagina" key={location.key}><Routes location={location}><Route path="/" element={<Inicio />} /><Route path="/sobre" element={<PaginaSobre />} /><Route path="/projetos" element={<PaginaProjetos />} /><Route path="/contato" element={<PaginaContato />} /><Route path="*" element={<div className="pagina-abertura"><h1>{t.notFound}</h1><Link to="/">{t.backStart}</Link></div>} /></Routes></div><Aviso key={'aviso-' + location.key + idioma} mensagem={t.toast[location.pathname]} /></main>
-}
-function Aviso({ mensagem }) {
-  const { en } = useIdioma()
-  const [aviso, setAviso] = useState(mensagem)
-  useEffect(() => {
-    const timer = setTimeout(() => setAviso(null), 4500)
-    return () => clearTimeout(timer)
-  }, [])
-  return aviso && <aside className="assistente-secao assistente-navegacao" role="status"><span className="assistente-simbolo" aria-hidden="true">✦</span><div className="assistente-texto"><strong>IASMIN KUBIS</strong><p>{aviso[0]}</p><Link className="assistente-acao" to={aviso[1]} onClick={() => setAviso(null)}>{aviso[2]}</Link></div><button type="button" className="assistente-fechar" aria-label={en ? "Close" : "Fechar"} onClick={() => setAviso(null)}>×</button></aside>
+    <Navegacao key={location.key + idioma} /><div className="troca-pagina" key={location.key}><Routes location={location}><Route path="/" element={<Inicio apresentar={() => setMostrarAbertura(true)} />} /><Route path="/sobre" element={<PaginaSobre />} /><Route path="/projetos" element={<PaginaProjetos />} /><Route path="/contato" element={<PaginaContato />} /><Route path="*" element={<div className="pagina-abertura"><h1>{t.notFound}</h1><Link to="/">{t.backStart}</Link></div>} /></Routes></div></main>
 }
 export default function App() { return <IdiomaProvider><BrowserRouter><TrocaDePagina /></BrowserRouter></IdiomaProvider> }
