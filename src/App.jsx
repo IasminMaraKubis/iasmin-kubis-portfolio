@@ -17,19 +17,17 @@ const textos = {
     projects: 'Ver meus projetos', contact: 'Falar comigo', explore: 'Explore meu universo',
     heroEyebrow: 'OLÁ, EU SOU', heroRole: 'Desenvolvedora de Software', heroStatement: 'Transformo ideias em experiências digitais com identidade.', heroTech: 'Java · Spring Boot · APIs · Desenvolvimento Web', heroMobileTitle: 'Código, criatividade e personalidade.',
     projectsHint: 'Conheça meus projetos.', contactHint: 'Vamos conversar.',
-    sobreTop: '01 / QUEM SOU', sobreTitle: ['Além do ', 'código.'], sobreDesc: 'Desenvolvimento, criatividade e experiência com soluções utilizadas por clientes.',
     projetosTop: '02 / O QUE CRIO', projetosTitle: ['Ideias em ', 'movimento.'], projetosDesc: 'Integrações reais, interfaces web e projetos em evolução.',
     contatoTop: '03 / VAMOS CONVERSAR', contatoTitle: ['O próximo projeto ', 'pode começar aqui.'], contatoDesc: 'Adoro conhecer pessoas, trocar ideias e criar novas possibilidades.',
     next: 'Próxima parada', nextProjects: 'Conheça meus projetos', backLabel: 'Voltar ao começo', back: 'Meu universo digital',
     brand: 'IASMIN · INTERATIVA ✦', react: 'Interagir com Iasmin',
     versoes: {
-      sobre: ['Muito além do código', 'Curiosidade é o que me move. Explore minhas tecnologias.', 'Aqui você conhece um pouco mais sobre minha trajetória.'],
+      sobre: ['Engenharia de Software', 'Estudo na UNINTER desde 2025 e pretendo me formar em 2028.', 'Quer conhecer o que já construí? Veja meus projetos.'],
       projetos: ['Cada ideia tem uma história', 'Escolha um projeto para descobrir o que estou construindo. 🚀', 'Encontrou algo interessante? Vamos conversar! 💻'],
       contato: ['Uma conversa pode criar algo incrível', 'Tem uma ideia? Quero ouvir você.', 'Gosto de transformar ideias em projetos.']
     },
     talk: 'Conversar', backStart: 'Voltar ao início', notFound: 'Página não encontrada.',
     toast: {
-      '/sobre': ['Conheça minha experiência e trajetória.', '/projetos', 'Ver projetos →'],
       '/projetos': ['Abra um projeto para ver o código no GitHub.', '/contato', 'Vamos conversar →'],
       '/contato': ['Vamos conversar sobre tecnologia e oportunidades.', '/', 'Voltar ao início ↑']
     }
@@ -41,19 +39,17 @@ const textos = {
     projects: 'View my projects', contact: 'Get in touch', explore: 'Explore my universe',
     heroEyebrow: 'HI, I’M', heroRole: 'Software Developer', heroStatement: 'I turn ideas into distinctive digital experiences.', heroTech: 'Java · Spring Boot · APIs · Web Development', heroMobileTitle: 'Code, creativity and personality.',
     projectsHint: 'Explore my projects.', contactHint: 'Let’s talk.',
-    sobreTop: '01 / ABOUT ME', sobreTitle: ['Beyond the ', 'code.'], sobreDesc: 'Development, creativity, and hands-on experience with real-world web solutions.',
     projetosTop: '02 / WHAT I BUILD', projetosTitle: ['Ideas in ', 'motion.'], projetosDesc: 'Real-world integrations, web interfaces, and projects in progress.',
     contatoTop: '03 / LET’S TALK', contatoTitle: ['The next project ', 'could start here.'], contatoDesc: 'I love meeting people, exchanging ideas, and building new possibilities.',
     next: 'Up next', nextProjects: 'Explore my projects', backLabel: 'Back to the beginning', back: 'My digital universe',
     brand: 'IASMIN · INTERACTIVE ✦', react: 'Interact with Iasmin',
     versoes: {
-      sobre: ['Beyond code', 'Curiosity drives me. Explore the technologies I use.', 'Learn more about my background and experience.'],
+      sobre: ['Software Engineering', 'I started at UNINTER in 2025 and expect to graduate in 2028.', 'Take a look at what I’ve built.'],
       projetos: ['Every idea has a story', 'Choose a project to see what I am building. 🚀', 'Found something interesting? Let’s talk! 💻'],
       contato: ['A conversation can spark something great', 'Have an idea? I would love to hear it.', 'I enjoy turning ideas into projects.']
     },
     talk: 'Let’s talk', backStart: 'Back to home', notFound: 'Page not found.',
     toast: {
-      '/sobre': ['Explore my background and experience.', '/projetos', 'View projects →'],
       '/projetos': ['Open a project to view the code on GitHub.', '/contato', 'Get in touch →'],
       '/contato': ['Let’s talk about technology and opportunities.', '/', 'Back to home ↑']
     }
@@ -267,7 +263,7 @@ function PersonagemNasPaginas({ pagina }) {
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
     const seletores = {
-      sobre: '.sobre-experiencia__chip',
+      sobre: '.perfil-areas button',
       projetos: '.vitrine__card, .vitrine__filtro',
       contato: '.contato-experiencia__opcao'
     }
@@ -307,7 +303,13 @@ function RodapeNavegacao({ destino, legenda, texto }) {
     </footer>
   )
 }
-function PaginaSobre() { const t = useTexto(); return <div className="pagina-interna"><div className="pagina-abertura pagina-abertura-viva"><div className="pagina-abertura__texto"><span className="etiqueta-pagina">{t.sobreTop}</span><h1>{t.sobreTitle[0]}<em>{t.sobreTitle[1]}</em></h1><p>{t.sobreDesc}</p></div><PersonagemNasPaginas pagina="sobre" /></div><SobreMim /><RodapeNavegacao destino="/projetos" legenda={t.next} texto={t.nextProjects} /></div> }
+function PaginaSobre() {
+  const t = useTexto()
+  return <div className="pagina-interna">
+    <SobreMim><PersonagemNasPaginas pagina="sobre" /></SobreMim>
+    <RodapeNavegacao destino="/projetos" legenda={t.next} texto={t.nextProjects} />
+  </div>
+}
 function PaginaProjetos() { const t = useTexto(); return <div className="pagina-interna"><div className="pagina-abertura pagina-abertura-viva"><div className="pagina-abertura__texto"><span className="etiqueta-pagina">{t.projetosTop}</span><h1>{t.projetosTitle[0]}<em>{t.projetosTitle[1]}</em></h1><p>{t.projetosDesc}</p></div><PersonagemNasPaginas pagina="projetos" /></div><Projetos /><RodapeNavegacao destino="/contato" legenda={t.next} texto={t.contact} /></div> }
 function PaginaContato() { const t = useTexto(); return <div className="pagina-interna"><div className="pagina-abertura pagina-abertura-viva"><div className="pagina-abertura__texto"><span className="etiqueta-pagina">{t.contatoTop}</span><h1>{t.contatoTitle[0]}<em>{t.contatoTitle[1]}</em></h1><p>{t.contatoDesc}</p></div><PersonagemNasPaginas pagina="contato" /></div><Contato /><RodapeNavegacao destino="/" legenda={t.backLabel} texto={t.back} /></div> }
 function TrocaDePagina() {

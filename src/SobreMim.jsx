@@ -1,57 +1,75 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+﻿import { useState } from 'react'
 import { useIdioma } from './useIdioma'
 import './SobreMim.css'
 
-const tecnologias = [
-  ['Java', 'Minha base para criar aplicações e regras de negócio.', 'My foundation for building applications and business logic.'],
-  ['Spring Boot', 'APIs e aplicações backend organizadas.', 'APIs and well-structured backend applications.'],
-  ['SQL', 'Dados estruturados, consultas e persistência.', 'Structured data, queries, and persistence.'],
-  ['Git', 'Versionamento para evoluir projetos com segurança.', 'Version control to develop projects safely.'],
-  ['React', 'Interfaces interativas, como este portfólio.', 'Interactive interfaces, including this portfolio.'],
-  ['Desenvolvimento Web', 'Soluções e interfaces web responsivas.', 'Responsive web interfaces and solutions.']
+const areas = [
+  {
+    nome: ['Desenvolvimento', 'Development'],
+    titulo: ['Do anúncio à tela do celular', 'From a listing to a mobile screen'],
+    texto: [
+      'Desenvolvi as versões mobile dos marketplaces de imóveis e veículos, adaptando a exibição dos anúncios para telas menores.',
+      'I developed the mobile versions of the real estate and automotive marketplaces, adapting the listing layouts for smaller screens.'
+    ],
+    ferramentas: 'PHP · JavaScript · HTML · CSS'
+  },
+  {
+    nome: ['Integrações', 'Integrations'],
+    titulo: ['Como um anúncio chega a outro site', 'How a listing reaches another site'],
+    texto: [
+      'Já conectei sites para que anúncios de imóveis cadastrados em uma plataforma aparecessem em outra. Também integrei serviços de pagamento e testei as respostas das APIs.',
+      'I’ve connected websites so that property listings published on one platform could appear on another. I’ve also integrated payment services and tested API responses.'
+    ],
+    ferramentas: 'APIs REST · SQL'
+  },
+  {
+    nome: ['Testes e automação', 'Testing & automation'],
+    titulo: ['Como verifico uma entrega', 'How I check a release'],
+    texto: [
+      'Faço testes manuais e de integração, investigo falhas e corrijo bugs. Também automatizo cenários de teste com Playwright, JUnit e Cucumber e uso o SonarQube para analisar a qualidade do código.',
+      'I run manual and integration tests, investigate failures and fix bugs. I also automate test scenarios with Playwright, JUnit and Cucumber and use SonarQube to review code quality.'
+    ],
+    ferramentas: 'Playwright · JUnit · Cucumber · SonarQube'
+  }
 ]
-export default function SobreMim() {
+
+export default function SobreMim({ children }) {
   const { en } = useIdioma()
   const [ativa, setAtiva] = useState(0)
-  return <section className="sobre sobre-experiencia" id="sobre" aria-labelledby="sobre-titulo">
-    <div className="sobre-experiencia__grade">
-      <div className="sobre-experiencia__conteudo">
-        <p className="subtitulo sobre-experiencia__tag">{en ? '01 / BEHIND THE CODE' : '01 / POR TRÁS DO CÓDIGO'}</p>
-        <h1 id="sobre-titulo" className="sobre-experiencia__titulo">{en ? <>Technology with <em>personality.</em></> : <>Tecnologia com <em>identidade.</em></>}</h1>
-        <p className="sobre-experiencia__abertura">{en ? 'Hi, I’m Iasmin. I enjoy turning ideas into solutions that make sense — inside and out.' : 'Oi, eu sou a Iasmin. Gosto de transformar ideias em soluções que fazem sentido — por dentro e por fora.'}</p>
-        <p className="sobre-experiencia__texto">{en ? 'I study Software Engineering and work on websites, responsive interfaces, API integrations, and functional testing. My interests include Java, Spring Boot, backend development, and creative web experiences.' : 'Sou estudante de Engenharia de Software e tenho experiência com websites, interfaces responsivas, integração de APIs e testes funcionais. Meus interesses incluem Java, Spring Boot, backend e experiências digitais criativas.'}</p>
-        <p className="sobre-experiencia__texto">{en ? 'My work includes programming API requests, connecting services, improving mobile interfaces, and testing features. I am also improving my English through private lessons.' : 'Na prática, programei chamadas de API, integrei serviços, desenvolvi interfaces para celular e realizei testes de funcionalidades. Também estudo inglês em aulas particulares.'}</p>
-        <div className="sobre-experiencia__acoes"><Link className="sobre-experiencia__botao" to="/projetos">{en ? 'Explore my projects' : 'Explorar meus projetos'} <span aria-hidden="true">↗</span></Link><Link className="sobre-experiencia__link" to="/contato">{en ? 'Get in touch' : 'Vamos conversar'} <span aria-hidden="true">→</span></Link></div>
-      </div>
-      <div className="sobre-experiencia__painel">
-        <div className="sobre-experiencia__painel-topo"><span className="sobre-experiencia__ponto"/> {en ? 'EXPLORE MY SKILLS' : 'EXPLORAR MINHAS TECNOLOGIAS'} <span>✦</span></div>
-        <p className="sobre-experiencia__instrucao">{en ? 'Select a technology to see how it fits into my work.' : 'Clique em uma tecnologia e descubra onde ela entra no meu trabalho.'}</p>
-        <div className="sobre-experiencia__chips" role="group" aria-label={en ? 'Technologies' : 'Tecnologias'}>{tecnologias.map((item, i) => <button key={item[0]} type="button" className={`sobre-experiencia__chip ${ativa===i ? 'sobre-experiencia__chip--ativo' : ''}`} aria-pressed={ativa===i} onClick={() => setAtiva(i)}>{item[0]}</button>)}</div>
-        <div className="sobre-experiencia__resposta" key={ativa} aria-live="polite"><span className="sobre-experiencia__resposta-numero">0{ativa+1} / 0{tecnologias.length}</span><h2>{tecnologias[ativa][0]}</h2><p>{tecnologias[ativa][en ? 2 : 1]}</p></div>
-        <div className="sobre-experiencia__rodape">{en ? 'ALWAYS LEARNING' : 'EM CONSTANTE EVOLUÇÃO'} <span aria-hidden="true">✧</span></div>
-      </div>
-      <div className="experiencia-destaque" aria-labelledby="experiencia-titulo">
-        <div className="experiencia-destaque__cabecalho">
-          <p className="subtitulo">{en ? 'EXPERIENCE / REAL-WORLD WORK' : 'EXPERIÊNCIA / TRABALHO REAL'}</p>
-          <h2 id="experiencia-titulo">{en ? <>From interface to integration: <em>real solutions.</em></> : <>Da interface à integração: <em>soluções reais.</em></>}</h2>
-          <p>{en ? 'Hands-on experience developing and maintaining websites, integrating services, testing features, and working with client requirements.' : 'Experiência prática no desenvolvimento e manutenção de websites, integração de serviços, testes e atendimento às necessidades de clientes.'}</p>
+  const idioma = en ? 1 : 0
+  const area = areas[ativa]
+  return (
+    <section id="sobre" className="perfil" aria-labelledby="perfil-nome">
+      <div className="perfil-intro">
+        <div>
+          <span className="perfil-tag">{en ? '01 / About me' : '01 / Sobre mim'}</span>
+          <h1 id="perfil-nome">Iasmin <em>Mara Kubis</em></h1>
+          <p>{en
+            ? 'I’ve worked at Sobieski since 2023. I developed the desktop and mobile versions of real estate and automotive marketplace websites for Brazilian and international markets.'
+            : 'Trabalho na Sobieski desde 2023. Lá, desenvolvi os sites e as versões mobile de marketplaces de imóveis e veículos para os mercados nacional e internacional.'}</p>
+          <p>{en
+            ? 'Working in sales taught me to listen closely and understand what people need. I enjoy being involved at different stages of a project, from the first conversation about a request to building, testing and improving the software.'
+            : 'Na área comercial, aprendi a ouvir as pessoas para entender o que elas precisam. Gosto de participar de diferentes etapas de um projeto, desde a primeira conversa sobre uma demanda até o desenvolvimento, os testes e as melhorias no sistema.'}</p>
         </div>
-        <div className="experiencia-destaque__cards">
-          {[
-            { icon: '⌘', titulo: en ? 'APIs & integrations' : 'APIs e integrações', texto: en ? 'Implemented API requests and integrations with payment services, including functional testing.' : 'Programação de chamadas de API e integração com serviços de pagamento, incluindo testes funcionais.' },
-            { icon: '▣', titulo: en ? 'Responsive interfaces' : 'Interfaces responsivas', texto: en ? 'Developed and adapted website interfaces for mobile devices.' : 'Desenvolvimento e adaptação de interfaces de websites para dispositivos móveis.' },
-            { icon: '↗', titulo: en ? 'System connectivity' : 'Integração entre sistemas', texto: en ? 'Connected web platforms to exchange and display information.' : 'Integração de plataformas web para comunicação e apresentação de informações.' },
-            { icon: '✓', titulo: en ? 'Testing & client work' : 'Testes e demandas de clientes', texto: en ? 'Validated features, implemented improvements, and collaborated on client requests.' : 'Validação de funcionalidades, implementação de melhorias e acompanhamento de demandas de clientes.' }
-          ].map(item => (
-            <article className="experiencia-destaque__card" key={item.titulo}>
-              <span className="experiencia-destaque__icone" aria-hidden="true">{item.icon}</span>
-              <h3>{item.titulo}</h3>
-              <p>{item.texto}</p>
-            </article>
-          ))}
-        </div>
+        {children}
       </div>
-    </div>
-  </section>
+      <div className="perfil-trabalho">
+        <div>
+          <h2>{en ? 'My day-to-day work' : 'Meu dia a dia'}</h2>
+          <div className="perfil-areas" role="group" aria-label={en ? 'Areas of work' : 'Áreas de atuação'}>
+            {areas.map((item, i) => (
+              <button type="button" key={item.nome[0]} aria-pressed={ativa === i}
+                aria-controls="perfil-exemplo" onClick={() => setAtiva(i)}>
+                {item.nome[idioma]} <span aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <article id="perfil-exemplo" aria-live="polite" aria-atomic="true">
+          <h3>{area.titulo[idioma]}</h3>
+          <p>{area.texto[idioma]}</p>
+          <strong>{area.ferramentas}</strong>
+        </article>
+      </div>
+    </section>
+  )
 }
